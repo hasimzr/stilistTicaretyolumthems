@@ -1,0 +1,9 @@
+# Stilist - E-Ticaret Teması
+
+Stilist, modern, hızlı ve SEO uyumlu bir e-ticaret temasıdır. Bu tema, dinamik yönetim paneli desteği, özelleştirilebilir renk şemaları, WhatsApp destek entegrasyonu ve dinamik sözleşme/politika yönetimi gibi gelişmiş özellikler içerir.
+
+## Temel Özellikler
+- **Dinamik SEO Desteği**: Canonical URL'ler, robots.txt, sitemap.xml ve meta etiketleri tamamen dinamik olarak yönetilir.
+- **Modern Tasarım**: responsive tasarım, pürüzsüz animasyonlar ve özelleştirilebilir renk temaları.
+- **Güvenli Altyapı**: PCI-DSS uyumlu ödeme altyapısı desteği ve SSL şifreleme.
+- **Kolay Yönetim**: Ticaretyolum altyapısı üzerinden dinamik içerik ve katalog senkronizasyonu.
