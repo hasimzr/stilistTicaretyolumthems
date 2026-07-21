@@ -17,3 +17,7 @@ export const getPaymentOptionsApi = (stringList: string[]) =>
 
 export const initializeIyzicoPaymentApi = (data: any) =>
   axios.post(`/order/iyzico/payment/initialize`, data);
+
+export const initializePaytrPaymentApi = (data: any) =>
+  axios.post(`/order/paytr/payment/initialize`, data);
+

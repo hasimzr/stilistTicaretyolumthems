@@ -9,7 +9,7 @@ import {
     Wallet,
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { getPaymentOptionsApi, initializeIyzicoPaymentApi } from "@/Api/controllers/OrderController";
+import { getPaymentOptionsApi, initializeIyzicoPaymentApi, initializePaytrPaymentApi } from "@/Api/controllers/OrderController";
 import type { PaymentOptions, PaymentMethodType, BankAccount, Address } from "../types";
 import toast from "react-hot-toast";
 import ModalComponent from "./ModalCompanent";
@@ -120,17 +120,27 @@ const CreditCartClient = ({
         if (iyzicoHtml) {
             const div = document.createElement("div");
             div.innerHTML = iyzicoHtml;
-            const scripts = div.getElementsByTagName("script");
-            Array.from(scripts).forEach((oldScript) => {
-                const newScript = document.createElement("script");
-                newScript.type = "text/javascript";
-                if (oldScript.src) {
-                    newScript.src = oldScript.src;
-                } else {
-                    newScript.textContent = oldScript.textContent;
+            const scripts = Array.from(div.getElementsByTagName("script"));
+
+            const loadScripts = async () => {
+                for (const oldScript of scripts) {
+                    await new Promise<void>((resolve) => {
+                        const newScript = document.createElement("script");
+                        newScript.type = "text/javascript";
+                        if (oldScript.src) {
+                            newScript.src = oldScript.src;
+                            newScript.onload = () => resolve();
+                            newScript.onerror = () => resolve();
+                            document.body.appendChild(newScript);
+                        } else {
+                            newScript.textContent = oldScript.textContent;
+                            document.body.appendChild(newScript);
+                            resolve();
+                        }
+                    });
                 }
-                document.body.appendChild(newScript);
-            });
+            };
+            loadScripts();
         }
     }, [iyzicoHtml]);
 
@@ -265,8 +275,9 @@ const CreditCartClient = ({
 
         // Kredi kartı seçildiyse kart bilgilerini kontrol et
         if (selectedMethod === "creditCard") {
-            // Eğer provider iyzico ise kart bilgilerini doğrulamaya gerek yok
-            if (paymentOptions?.creditCard?.provider === "iyzico") {
+            const provider = paymentOptions?.creditCard?.provider;
+            // Eğer provider iyzico veya paytr ise kart bilgilerini doğrulamaya gerek yok
+            if (provider === "iyzico" || provider === "paytr") {
                 setErrors({});
                 return true;
             }
@@ -333,7 +344,10 @@ const CreditCartClient = ({
 
         setIsProcessing(true);
 
-        if (selectedMethod === "creditCard" && paymentOptions?.creditCard?.provider === "iyzico") {
+        const provider = paymentOptions?.creditCard?.provider;
+        const isIframeProvider = provider === "iyzico" || provider === "paytr";
+
+        if (selectedMethod === "creditCard" && isIframeProvider) {
             try {
                 const toOptionKeyArray = (item: any) => {
                     const optionMap = item?.selectedOptions || {};
@@ -379,11 +393,17 @@ const CreditCartClient = ({
                     customerNote: ""
                 };
 
-                const res = await initializeIyzicoPaymentApi(payload);
+                const res = provider === "paytr"
+                    ? await initializePaytrPaymentApi(payload)
+                    : await initializeIyzicoPaymentApi(payload);
+
                 if (res?.data) {
-                    const htmlWithResponsive = res.data
-                        .replace(/(class|className)\s*=\s*\\?["']\s*popup\s*\\?["']/g, 'class="responsive"')
-                        .replace(/\\?["']?pageType\\?["']?\s*:\s*\\?["']\s*popup\s*\\?["']/g, '"pageType": "responsive"');
+                    let htmlWithResponsive = res.data;
+                    if (provider === "iyzico") {
+                        htmlWithResponsive = res.data
+                            .replace(/(class|className)\s*=\s*\\?["']\s*popup\s*\\?["']/g, 'class="responsive"')
+                            .replace(/\\?["']?pageType\\?["']?\s*:\s*\\?["']\s*popup\s*\\?["']/g, '"pageType": "responsive"');
+                    }
                     setIyzicoHtml(htmlWithResponsive);
                 } else {
                     toast.error("Ödeme bağlantısı oluşturulamadı.");
@@ -402,7 +422,7 @@ const CreditCartClient = ({
             setIsProcessing(false);
             const paymentData: PaymentInfo = {
                 paymentMethod: selectedMethod!,
-                ...(selectedMethod === "creditCard" && paymentOptions?.creditCard?.provider !== "iyzico" && {
+                ...(selectedMethod === "creditCard" && !isIframeProvider && {
                     cardNumber: form.cardNumber,
                     cardHolder: form.cardHolder,
                     expiryMonth: form.expiryMonth,
@@ -606,9 +626,9 @@ const CreditCartClient = ({
                             )}
                         </div>
 
-                        {/* Kredi Kartı Formu veya İyzico Güvenli Ödeme Bağlantısı */}
+                        {/* Kredi Kartı Formu veya İyzico / PayTR Güvenli Ödeme Bağlantısı */}
                         {selectedMethod === "creditCard" && (
-                            paymentOptions?.creditCard?.provider === "iyzico" ? (
+                            (paymentOptions?.creditCard?.provider === "iyzico" || paymentOptions?.creditCard?.provider === "paytr") ? (
                                 <div className="border-t border-[#f0e6df]/50 pt-6">
                                     {iyzicoHtml ? (
                                         <div className="iyzico-form-container min-h-[300px] bg-white rounded-2xl p-4 border border-[#f0e6df]/60">
@@ -620,10 +640,10 @@ const CreditCartClient = ({
                                             <div className="bg-[#fdf8f5] border border-[#f0e6df]/70 rounded-2xl p-6 mb-6">
                                                 <CreditCard className="w-12 h-12 text-[#b76e79] mx-auto mb-4" />
                                                 <h3 className="text-base font-extrabold text-[#2d2d2d] mb-2">
-                                                    İyzico Güvenli Ödeme
+                                                    {paymentOptions?.creditCard?.provider === "paytr" ? "PayTR Güvenli Ödeme" : "İyzico Güvenli Ödeme"}
                                                 </h3>
                                                 <p className="text-xs text-[#8a7e78] leading-relaxed max-w-md mx-auto font-medium">
-                                                    Ödemenizi İyzico güvencesiyle tamamlamak için lütfen aşağıdaki butona tıklayarak güvenli ödeme bağlantısını oluşturun.
+                                                    Ödemenizi {paymentOptions?.creditCard?.provider === "paytr" ? "PayTR" : "İyzico"} güvencesiyle tamamlamak için lütfen aşağıdaki butona tıklayarak güvenli ödeme bağlantısını oluşturun.
                                                 </p>
                                             </div>
 
@@ -1083,13 +1103,13 @@ const CreditCartClient = ({
                                     isProcessing || 
                                     (selectedMethod === 'bankTransfer' && !form.selectedBank) || 
                                     !selectedMethod ||
-                                    (selectedMethod === 'creditCard' && paymentOptions?.creditCard?.provider === 'iyzico' && (!termsAccepted || !kvkkAccepted))
+                                    (selectedMethod === 'creditCard' && (paymentOptions?.creditCard?.provider === 'iyzico' || paymentOptions?.creditCard?.provider === 'paytr') && (!termsAccepted || !kvkkAccepted))
                                 }
                                 className={`w-full py-3 rounded-full font-bold flex items-center justify-center gap-2 transition-all shadow-md active:scale-[0.98] ${
                                     isProcessing || 
                                     (selectedMethod === 'bankTransfer' && !form.selectedBank) || 
                                     !selectedMethod ||
-                                    (selectedMethod === 'creditCard' && paymentOptions?.creditCard?.provider === 'iyzico' && (!termsAccepted || !kvkkAccepted))
+                                    (selectedMethod === 'creditCard' && (paymentOptions?.creditCard?.provider === 'iyzico' || paymentOptions?.creditCard?.provider === 'paytr') && (!termsAccepted || !kvkkAccepted))
                                     ? "bg-neutral-100 text-neutral-400 cursor-not-allowed border border-neutral-200"
                                     : "bg-[#b76e79] hover:bg-[#a35d68] text-white"
                                 }`}
@@ -1106,7 +1126,7 @@ const CreditCartClient = ({
                                             {!selectedMethod 
                                                 ? "Ödeme Yöntemi Seçin"
                                                 : selectedMethod === "creditCard" 
-                                                    ? (paymentOptions?.creditCard?.provider === "iyzico" ? "Güvenli Ödeme Bağlantısı Oluştur" : "Güvenli Ödeme Yap") 
+                                                    ? ((paymentOptions?.creditCard?.provider === "iyzico" || paymentOptions?.creditCard?.provider === "paytr") ? "Güvenli Ödeme Bağlantısı Oluştur" : "Güvenli Ödeme Yap") 
                                                     : selectedMethod === "bankTransfer" 
                                                         ? "Banka Transferi ile Devam Et" 
                                                         : "Siparişi Onayla"}
