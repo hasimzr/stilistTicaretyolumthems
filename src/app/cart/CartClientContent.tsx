@@ -41,7 +41,7 @@ const CopyButton = ({ text, label }: { text: string; label: string }) => {
     return (
         <button
             onClick={handleCopy}
-            className="p-1 hover:bg-gray-100 rounded-md transition-colors text-gray-400 hover:text-cyan-600"
+            className="p-1 hover:bg-gray-100 rounded-md transition-colors text-gray-400 hover:text-[#b76e79]"
             title={`${label} Kopyala`}
         >
             {copied ? (
@@ -104,12 +104,42 @@ export default function CartClientContent({ orderIdParam }: CartClientContentPro
         undefined,
     );
 
+    const [paytrHtml, setPaytrHtml] = useState<string>("");
+
     useEffect(() => {
         if (orderIdParam) {
             setOrderNumber(orderIdParam);
-            setStep(isAuthenticated ? 5 : 6);
+            setStep(isAuthenticated ? 4 : 5);
         }
     }, [orderIdParam, isAuthenticated]);
+
+    useEffect(() => {
+        if (paytrHtml) {
+            const div = document.createElement("div");
+            div.innerHTML = paytrHtml;
+            const scripts = Array.from(div.getElementsByTagName("script"));
+
+            const loadScripts = async () => {
+                for (const oldScript of scripts) {
+                    await new Promise<void>((resolve) => {
+                        const newScript = document.createElement("script");
+                        newScript.type = "text/javascript";
+                        if (oldScript.src) {
+                            newScript.src = oldScript.src;
+                            newScript.onload = () => resolve();
+                            newScript.onerror = () => resolve();
+                            document.body.appendChild(newScript);
+                        } else {
+                            newScript.textContent = oldScript.textContent;
+                            document.body.appendChild(newScript);
+                            resolve();
+                        }
+                    });
+                }
+            };
+            loadScripts();
+        }
+    }, [paytrHtml]);
 
     const handleCheckout = () => {
         setStep(2);
@@ -182,15 +212,42 @@ export default function CartClientContent({ orderIdParam }: CartClientContentPro
         let res = await addOrderApi(payload);
         if (res) {
             if (paymentInfo?.paymentMethod === "creditCard") {
-                document.open();
-                document.write(res.data);
-                document.close();
+                if (typeof res.data === "string" && (res.data.includes("<iframe") || res.data.includes("paytr") || res.data.includes("script"))) {
+                    setPaytrHtml(res.data);
+                } else {
+                    setStep(isAuthenticated ? 4 : 5);
+                    setOrderNumber(res.data);
+                }
             } else {
-                setStep(isAuthenticated ? 5 : 6);
+                setStep(isAuthenticated ? 4 : 5);
                 setOrderNumber(res.data);
             }
         }
     };
+
+    if (paytrHtml) {
+        return (
+            <div className="min-h-screen bg-[#fdf8f5] py-10">
+                <div className="max-w-4xl mx-auto px-4">
+                    <div className="bg-white rounded-[32px] p-6 sm:p-10 border border-[#f0e6df]/60 shadow-[0_15px_40px_rgba(183,110,121,0.04)] text-center">
+                        <div className="flex items-center justify-center gap-2 mb-6">
+                            <Lock className="w-5 h-5 text-[#b76e79]" />
+                            <h2 className="text-xl sm:text-2xl font-extrabold text-[#2d2d2d]">
+                                PayTR Güvenli 3D Ödeme Sayfası
+                            </h2>
+                        </div>
+                        <p className="text-sm text-[#8a7e78] mb-6 font-medium">
+                            Lütfen ödemenizi aşağıdaki güvenli ödeme alanından tamamlayınız.
+                        </p>
+                        <div
+                            className="paytr-iframe-container min-h-[500px]"
+                            dangerouslySetInnerHTML={{ __html: paytrHtml }}
+                        />
+                    </div>
+                </div>
+            </div>
+        );
+    }
 
     if (cartItems.length === 0 && !orderNumber) {
         return (

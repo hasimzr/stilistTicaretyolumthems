@@ -137,8 +137,8 @@ const LoginOrUserDataEntryClient = ({
                     <button
                         onClick={() => setIsGuest(false)}
                         className={`flex-1 py-3.5 px-6 rounded-lg font-semibold transition-all duration-300 ${!isGuest
-                                ? "bg-white text-cyan-600 shadow-md transform scale-[1.02]"
-                                : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+                                ? "bg-white text-[#b76e79] shadow-md transform scale-[1.02]"
+                                : "text-[#8a7e78] hover:text-[#2d2d2d] hover:bg-gray-100"
                             }`}
                     >
                         <div className="flex items-center justify-center gap-2">
@@ -161,8 +161,8 @@ const LoginOrUserDataEntryClient = ({
                     <button
                         onClick={() => setIsGuest(true)}
                         className={`flex-1 py-3.5 px-6 rounded-lg font-semibold transition-all duration-300 ${isGuest
-                                ? "bg-white text-cyan-600 shadow-md transform scale-[1.02]"
-                                : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+                                ? "bg-white text-[#b76e79] shadow-md transform scale-[1.02]"
+                                : "text-[#8a7e78] hover:text-[#2d2d2d] hover:bg-gray-100"
                             }`}
                     >
                         <div className="flex items-center justify-center gap-2">
@@ -261,7 +261,7 @@ const LoginOrUserDataEntryClient = ({
                                     type="text"
                                     value={identifier}
                                     onChange={(e) => setIdentifier(e.target.value)}
-                                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:bg-white focus:border-cyan-500 transition-all"
+                                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-[#b76e79]/20 focus:bg-white focus:border-[#b76e79] transition-all"
                                     placeholder="E-posta veya telefon numarası"
                                     required
                                 />
@@ -292,7 +292,7 @@ const LoginOrUserDataEntryClient = ({
                                     type="password"
                                     value={loginPassword}
                                     onChange={(e) => setLoginPassword(e.target.value)}
-                                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:bg-white focus:border-cyan-500 transition-all"
+                                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-[#b76e79]/20 focus:bg-white focus:border-[#b76e79] transition-all"
                                     placeholder="••••••••"
                                     required
                                 />
@@ -301,7 +301,7 @@ const LoginOrUserDataEntryClient = ({
 
                         <button
                             type="submit"
-                            className="w-full bg-gradient-to-r from-cyan-600 to-blue-700 text-white py-4 rounded-xl font-semibold hover:from-cyan-700 hover:to-blue-800 transition-all shadow-md hover:shadow-xl transform hover:scale-[1.02] active:scale-[0.98] hidden lg:flex items-center justify-center gap-2"
+                            className="w-full bg-[#b76e79] hover:bg-[#a35d68] text-white py-4 rounded-xl font-semibold transition-all shadow-md hover:shadow-xl transform hover:scale-[1.02] active:scale-[0.98] hidden lg:flex items-center justify-center gap-2"
                         >
                             <span>Giriş Yap</span>
                             <svg
@@ -324,7 +324,7 @@ const LoginOrUserDataEntryClient = ({
                                 Hesabınız yok mu?{" "}
                                 <a
                                     href="/register"
-                                    className="text-cyan-600 hover:text-cyan-700 font-semibold hover:underline"
+                                    className="text-[#b76e79] hover:text-[#a35d68] font-semibold hover:underline"
                                 >
                                     Hemen Kayıt Olun
                                 </a>
@@ -355,7 +355,7 @@ const LoginOrUserDataEntryClient = ({
                                     }
                                     className={`w-full px-4 py-3.5 rounded-xl border transition-all ${guestErrors.firstName
                                             ? "bg-red-50 border-red-500 ring-2 ring-red-200 focus:ring-red-300"
-                                            : "bg-gray-50 border-gray-200 focus:bg-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200"
+                                            : "bg-gray-50 border-gray-200 focus:bg-white focus:border-[#b76e79] focus:ring-2 focus:ring-[#b76e79]/20"
                                         } focus:outline-none shadow-sm`}
                                     placeholder="Adınız"
                                 />
@@ -389,7 +389,7 @@ const LoginOrUserDataEntryClient = ({
                                     }
                                     className={`w-full px-4 py-3.5 rounded-xl border transition-all ${guestErrors.lastName
                                             ? "bg-red-50 border-red-500 ring-2 ring-red-200 focus:ring-red-300"
-                                            : "bg-gray-50 border-gray-200 focus:bg-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200"
+                                            : "bg-gray-50 border-gray-200 focus:bg-white focus:border-[#b76e79] focus:ring-2 focus:ring-[#b76e79]/20"
                                         } focus:outline-none shadow-sm`}
                                     placeholder="Soyadınız"
                                 />
@@ -441,7 +441,7 @@ const LoginOrUserDataEntryClient = ({
                                     }
                                     className={`w-full pl-12 pr-4 py-3.5 rounded-xl border transition-all ${guestErrors.email
                                             ? "bg-red-50 border-red-500 ring-2 ring-red-200 focus:ring-red-300"
-                                            : "bg-gray-50 border-gray-200 focus:bg-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200"
+                                            : "bg-gray-50 border-gray-200 focus:bg-white focus:border-[#b76e79] focus:ring-2 focus:ring-[#b76e79]/20"
                                         } focus:outline-none shadow-sm`}
                                     placeholder="ornek@email.com"
                                 />
@@ -493,7 +493,7 @@ const LoginOrUserDataEntryClient = ({
                                     }
                                     className={`w-full pl-12 pr-4 py-3.5 rounded-xl border transition-all ${guestErrors.phone
                                             ? "bg-red-50 border-red-500 ring-2 ring-red-200 focus:ring-red-300"
-                                            : "bg-gray-50 border-gray-200 focus:bg-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200"
+                                            : "bg-gray-50 border-gray-200 focus:bg-white focus:border-[#b76e79] focus:ring-2 focus:ring-[#b76e79]/20"
                                         } focus:outline-none shadow-sm`}
                                     placeholder="05xx xxx xx xx"
                                 />
@@ -516,10 +516,10 @@ const LoginOrUserDataEntryClient = ({
                             )}
                         </div>
 
-                        <div className="bg-cyan-50 border-l-4 border-cyan-500 p-4 rounded-r-xl">
+                        <div className="bg-[#fdf8f5] border-l-4 border-[#b76e79] p-4 rounded-r-xl">
                             <div className="flex items-start">
                                 <svg
-                                    className="w-5 h-5 text-cyan-500 mr-3 mt-0.5 shrink-0"
+                                    className="w-5 h-5 text-[#b76e79] mr-3 mt-0.5 shrink-0"
                                     fill="currentColor"
                                     viewBox="0 0 20 20"
                                 >
@@ -529,7 +529,7 @@ const LoginOrUserDataEntryClient = ({
                                         clipRule="evenodd"
                                     />
                                 </svg>
-                                <p className="text-cyan-800 text-sm">
+                                <p className="text-[#2d2d2d] text-sm">
                                     Üye olmadan da alışveriş yapabilirsiniz. Ancak üye olarak daha
                                     hızlı alışveriş yapabilir ve siparişlerinizi takip
                                     edebilirsiniz.
@@ -539,7 +539,7 @@ const LoginOrUserDataEntryClient = ({
 
                         <button
                             type="submit"
-                            className="w-full bg-gradient-to-r from-cyan-600 to-blue-700 text-white py-4 rounded-xl font-semibold hover:from-cyan-700 hover:to-blue-800 transition-all shadow-md hover:shadow-xl transform hover:scale-[1.02] active:scale-[0.98] hidden lg:flex items-center justify-center gap-2"
+                            className="w-full bg-[#b76e79] hover:bg-[#a35d68] text-white py-4 rounded-xl font-semibold transition-all shadow-md hover:shadow-xl transform hover:scale-[1.02] active:scale-[0.98] hidden lg:flex items-center justify-center gap-2"
                         >
                             <span>Devam Et</span>
                             <svg
@@ -562,7 +562,7 @@ const LoginOrUserDataEntryClient = ({
                                 Üye olarak daha hızlı alışveriş yapabilirsiniz.{" "}
                                 <a
                                     href="/register"
-                                    className="text-cyan-600 hover:text-cyan-700 font-semibold hover:underline"
+                                    className="text-[#b76e79] hover:text-[#a35d68] font-semibold hover:underline"
                                 >
                                     Hemen Kayıt Olun
                                 </a>
@@ -580,7 +580,7 @@ const LoginOrUserDataEntryClient = ({
                                 handleLogin(e as any);
                             }
                         }}
-                        className="w-full py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-all bg-gradient-to-r from-cyan-600 to-blue-700 text-white shadow-md active:scale-[0.98]"
+                        className="w-full py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-all bg-[#b76e79] hover:bg-[#a35d68] text-white shadow-md active:scale-[0.98]"
                     >
                         <span>{isGuest ? "Devam Et" : "Giriş Yap"}</span>
                         <svg

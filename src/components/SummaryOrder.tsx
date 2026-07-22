@@ -48,7 +48,7 @@ const SummaryOrder: React.FC<SummaryOrderProps> = ({
       {/* Sol Panel: Sepet */}
       <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8 border border-gray-100 lg:col-span-2">
         <div className="flex items-center gap-2 mb-6 pb-4 border-b">
-          <ShoppingCart className="w-5 h-5 text-cyan-600" />
+          <ShoppingCart className="w-5 h-5 text-[#b76e79]" />
           <h2 className="text-2xl font-bold text-gray-900">Sepetiniz</h2>
         </div>
         <Basket />
@@ -70,14 +70,14 @@ const SummaryOrder: React.FC<SummaryOrderProps> = ({
                 type="checkbox"
                 checked={termsAccepted}
                 onChange={(e) => setTermsAccepted(e.target.checked)}
-                className="w-4 h-4 border-gray-300 rounded text-cyan-600 focus:ring-cyan-500 cursor-pointer"
+                className="w-4 h-4 border-gray-300 rounded text-[#b76e79] focus:ring-[#b76e79] cursor-pointer"
               />
             </div>
             <label htmlFor="terms" className="text-sm text-gray-700 select-none">
               <button
                 type="button"
                 onClick={() => setShowTermsModal(true)}
-                className="text-cyan-600 hover:text-cyan-800 underline font-medium cursor-pointer text-left"
+                className="text-[#b76e79] hover:text-[#a35d68] underline font-medium cursor-pointer text-left"
               >
                 Ön Bilgilendirme Formu ve Mesafeli Satış Sözleşmesi
               </button>
@@ -92,14 +92,14 @@ const SummaryOrder: React.FC<SummaryOrderProps> = ({
                 type="checkbox"
                 checked={kvkkAccepted}
                 onChange={(e) => setKvkkAccepted(e.target.checked)}
-                className="w-4 h-4 border-gray-300 rounded text-cyan-600 focus:ring-cyan-500 cursor-pointer"
+                className="w-4 h-4 border-gray-300 rounded text-[#b76e79] focus:ring-[#b76e79] cursor-pointer"
               />
             </div>
             <label htmlFor="kvkk" className="text-sm text-gray-700 select-none">
               <button
                 type="button"
                 onClick={() => setShowKvkkModal(true)}
-                className="text-cyan-600 hover:text-cyan-800 underline font-medium cursor-pointer text-left"
+                className="text-[#b76e79] hover:text-[#a35d68] underline font-medium cursor-pointer text-left"
               >
                 KVKK Aydınlatma Metni
               </button>
@@ -134,7 +134,7 @@ const SummaryOrder: React.FC<SummaryOrderProps> = ({
             <button
               disabled={!address || !payment || !termsAccepted}
               onClick={onComplete}
-              className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-600 to-blue-700 text-white px-6 py-3 rounded-xl font-semibold hover:from-cyan-700 hover:to-blue-800 disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-md hover:shadow-xl hidden lg:inline-flex"
+              className="w-full inline-flex items-center justify-center gap-2 bg-[#b76e79] hover:bg-[#a35d68] text-white px-6 py-3 rounded-xl font-semibold disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-md hover:shadow-xl hidden lg:inline-flex"
             >
               Siparişi Tamamla
               <ArrowRight className="w-5 h-5" />
@@ -321,7 +321,7 @@ const SummaryOrder: React.FC<SummaryOrderProps> = ({
         <button
           disabled={!address || !payment || !termsAccepted}
           onClick={onComplete}
-          className="w-full py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-all bg-gradient-to-r from-cyan-600 to-blue-700 text-white shadow-md active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-all bg-[#b76e79] hover:bg-[#a35d68] text-white shadow-md active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
         >
           <span>Siparişi Tamamla</span>
           <ArrowRight className="w-5 h-5" />
@@ -360,7 +360,7 @@ const SummaryOrder: React.FC<SummaryOrderProps> = ({
                 setTermsAccepted(true);
                 setShowTermsModal(false);
               }}
-              className="bg-gradient-to-r from-cyan-600 to-blue-700 text-white px-6 py-2.5 rounded-lg font-semibold hover:from-cyan-700 hover:to-blue-800 transition shadow-sm hover:shadow"
+              className="bg-[#b76e79] hover:bg-[#a35d68] text-white px-6 py-2.5 rounded-lg font-semibold transition shadow-sm hover:shadow"
             >
               Okudum, Onaylıyorum
             </button>
@@ -385,7 +385,7 @@ const SummaryOrder: React.FC<SummaryOrderProps> = ({
                 setKvkkAccepted(true);
                 setShowKvkkModal(false);
               }}
-              className="bg-gradient-to-r from-cyan-600 to-blue-700 text-white px-6 py-2.5 rounded-lg font-semibold hover:from-cyan-700 hover:to-blue-800 transition shadow-sm hover:shadow"
+              className="bg-[#b76e79] hover:bg-[#a35d68] text-white px-6 py-2.5 rounded-lg font-semibold transition shadow-sm hover:shadow"
             >
               Okudum
             </button>
